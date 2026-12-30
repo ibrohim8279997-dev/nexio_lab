@@ -10,7 +10,7 @@ import { formatServicePrice, telegramProjectUrl } from '../lib/telegram'
 import type { DesignSelection, ProjectInquiryContact, Service, ServiceExtra, ServicePlan, SiteContent } from '../types'
 
 const allowed = ['web', 'systems', 'applications']
-const icons: Record<string, string> = { web: '⌁', systems: '◫', applications: '△' }
+const lids: Record<string, string> = { web: 'web', systems: 'crm', applications: 'app' }
 type ServicesPayload = { services: Service[]; contact?: ProjectInquiryContact }
 
 async function loadServices(): Promise<ServicesPayload> {
@@ -54,9 +54,9 @@ export function ServicesPage() {
   const { language, t } = useI18n()
   const { data, loading, error, reload } = useResource(loadServices, [])
   return <><PageIntro eyebrow={t('services.eyebrow')} title={t('services.title')}><p>{t('services.lead')}</p></PageIntro><section className="section section--light"><div className="container">
-    {loading ? <LoadingState/> : error ? <ErrorState message={error} retry={reload}/> : !data?.services.length ? <EmptyState title={t('services.emptyTitle')}>{t('services.emptyText')}</EmptyState> : <div className="service-grid pricing-directions">{data.services.map((service, index) => {
+    {loading ? <LoadingState/> : error ? <ErrorState message={error} retry={reload}/> : !data?.services.length ? <EmptyState title={t('services.emptyTitle')}>{t('services.emptyText')}</EmptyState> : <div className="service-grid">{data.services.map((service) => {
       const startingPlan = service.plans?.[0] ? localizeServicePlan(service.plans[0], language) : undefined
-      return <article className="service-card pricing-direction-card" key={service.slug}><span className="card-number">0{index + 1}</span><span className="service-icon">{icons[service.slug] || '◇'}</span><h2>{t('service.' + service.slug + '.name', service.name)}</h2><p>{t('service.' + service.slug + '.summary', service.summary)}</p>{startingPlan && <div className="direction-price"><strong>{formatServicePrice(startingPlan, t('services.from'))}</strong><span>{startingPlan.duration}</span></div>}<div className="service-card-actions"><Link className="button button--ghost" to={'/services/' + service.slug}>{t('services.more')}</Link>{startingPlan && <TelegramLink className="button button--small" plan={startingPlan} contact={data.contact}>{t('services.discuss')}</TelegramLink>}</div></article>
+      return <article className="service-card" key={service.slug}><img className="service-lid" src={`/nl/v1/img/mini/${lids[service.slug]}13.webp`} width="560" height="700" alt=""/><h2>{t('service.' + service.slug + '.name', service.name)}</h2><p>{t('service.' + service.slug + '.summary', service.summary)}</p>{startingPlan && <div className="direction-price"><strong>{formatServicePrice(startingPlan, t('services.from'))}</strong><span>{startingPlan.duration}</span></div>}<div className="service-card-actions"><Link className="button button--ghost" to={'/services/' + service.slug}>{t('services.more')}</Link>{startingPlan && <TelegramLink className="button button--small" plan={startingPlan} contact={data.contact}>{t('services.discuss')}</TelegramLink>}</div></article>
     })}</div>}
   </div></section></>
 }
@@ -83,7 +83,7 @@ function PlanCard({ plan, contact, showDesignCatalog = false }: { plan: ServiceP
     {showDesignCatalog && <DesignPicker value={designSelection} onChange={setDesignSelection}/>}
     {displayPlan.notice && <p className="plan-notice">{displayPlan.notice}</p>}
     {selectedOptions.length > 0 && canCalculateTotal && <div className="plan-total"><span>{t('services.preliminary')}</span><strong>{(displayPlan.price_format === 'from' ? t('services.from') + ' ' : '') + '$' + total.toLocaleString('en-US')}</strong></div>}
-    <div className="plan-cta"><div><strong>{t('services.ctaTitle')}</strong><span>{contact?.name ? contact.name + (contact.position ? ' · ' + contact.position : '') : t('services.manager')}</span></div>{href ? <a className="button" href={href} target="_blank" rel="noreferrer">✈ {t('services.telegram')}</a> : <Link className="button" to="/contacts">{t('services.contact')}</Link>}</div>
+    <div className="plan-cta"><div><strong>{t('services.ctaTitle')}</strong><span>{contact?.name ? contact.name + (contact.position ? ' · ' + contact.position : '') : t('services.manager')}</span></div>{href ? <a className="button" href={href} target="_blank" rel="noreferrer">{t('services.telegram')}</a> : <Link className="button" to="/contacts">{t('services.contact')}</Link>}</div>
   </article>
 }
 

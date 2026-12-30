@@ -43,7 +43,7 @@ export function ClientAccessPage() {
 }
 
 function ClientShell({ children }: { children: React.ReactNode }) {
-  return <main className="portal-shell"><div className="portal-brand"><Brand compact/><div className="portal-controls"><LanguageSwitcher/><ThemeToggle/></div></div><div className="portal-center">{children}</div></main>
+  return <main className="portal-shell"><div className="portal-brand"><Brand/><div className="portal-controls"><LanguageSwitcher/><ThemeToggle/></div></div><div className="portal-center">{children}</div></main>
 }
 
 export function ClientOrderPage() {

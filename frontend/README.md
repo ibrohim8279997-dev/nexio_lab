@@ -26,8 +26,10 @@ npm run build
 
 Authentication is cookie-based (`credentials: include`). Invitation tokens are read from `/client/access#token=...`, immediately removed from the address bar, exchanged server-side and never placed in local or session storage.
 
-## Important caveat
+## Design
 
-The referenced hosted preview returned HTTP 401 and the original React source was not present in the repository. This implementation therefore follows the written master prompt and its blue/white/black visual direction; it does not claim pixel-identical preservation of the inaccessible design. No people, portfolio items, performance statistics, or personal contacts are fabricated. Their honest empty states remain visible until Laravel returns published records.
+- `src/home/` holds the home page: `content.ts` (texts in three languages and work links), `stage.ts` (live keyboard and scroll film), `Lids.tsx`, `RequestForm.tsx`, `home.css`.
+- `src/styles.css` holds the tokens and styles of every other page. The dark theme applies only to the client portal and admin.
+- Pre-rendered images and the Commissioner font live in `public/nl/v1/`. The service worker caches them, so put changed files under a new path or bump `CACHE_NAME` in `public/sw.js`.
 
 For direct route refreshes in production, configure the web server to fall back to `index.html` for non-API paths.

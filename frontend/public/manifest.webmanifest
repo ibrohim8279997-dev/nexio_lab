@@ -3,9 +3,9 @@
   "short_name": "Nexio Lab",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07111f",
-  "theme_color": "#1268ed",
+  "background_color": "#bfc0bd",
+  "theme_color": "#bfc0bd",
   "icons": [
-    { "src": "/brand/nexio-logo-light.png", "sizes": "1254x1254", "type": "image/png" }
+    { "src": "/nl/v1/img/logo.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }

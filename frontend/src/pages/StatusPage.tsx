@@ -1,29 +1,25 @@
 import { Link } from 'react-router-dom'
 import { Brand } from '../components/Brand'
 import { LanguageSwitcher } from '../components/LanguageSwitcher'
-import { ThemeToggle } from '../components/ThemeToggle'
 import { useI18n } from '../i18n'
 
-function StatusShell({ code, eyebrow, title, text, action, onAction }: { code: string; eyebrow: string; title: string; text: string; action: string; onAction?: () => void }) {
+function StatusShell({ eyebrow, title, text, action, onAction }: { eyebrow: string; title: string; text: string; action: string; onAction?: () => void }) {
+  const key = <><img src="/nl/v1/img/keys/enter_0.webp" width="900" height="828" alt=""/><span>{action}</span></>
   return <main className="status-page" id="main-content">
-    <header className="status-page-header"><Brand compact/><div><LanguageSwitcher/><ThemeToggle/></div></header>
+    <header className="status-page-header"><Brand/><LanguageSwitcher/></header>
     <section className="status-page-card">
-      <div className="status-page-code" aria-hidden="true"><span>{code}</span><i/><i/><i/></div>
-      <span className="eyebrow">{eyebrow}</span>
-      <h1>{title}</h1>
-      <p>{text}</p>
-      {onAction ? <button className="button" type="button" onClick={onAction}>{action} ↗</button> : <Link className="button" to="/">{action} ↗</Link>}
+      <div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{text}</p></div>
+      {onAction ? <button className="status-key" type="button" onClick={onAction}>{key}</button> : <Link className="status-key" to="/">{key}</Link>}
     </section>
-    <div className="status-page-orbit" aria-hidden="true"/>
   </main>
 }
 
 export function NotFoundPage() {
   const { t } = useI18n()
-  return <StatusShell code="404" eyebrow={t('notFound.eyebrow')} title={t('notFound.title')} text={t('notFound.text')} action={t('notFound.home')}/>
+  return <StatusShell eyebrow="404" title={t('notFound.title')} text={t('notFound.text')} action={t('notFound.home')}/>
 }
 
 export function OfflinePage() {
   const { t } = useI18n()
-  return <StatusShell code="OFF" eyebrow={t('offline.eyebrow')} title={t('offline.title')} text={t('offline.text')} action={t('offline.retry')} onAction={() => window.location.reload()}/>
+  return <StatusShell eyebrow={t('offline.eyebrow')} title={t('offline.title')} text={t('offline.text')} action={t('offline.retry')} onAction={() => window.location.reload()}/>
 }

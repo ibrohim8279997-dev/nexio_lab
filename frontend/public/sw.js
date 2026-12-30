@@ -1,6 +1,12 @@
-const CACHE_NAME = 'nexio-shell-v2'
+const CACHE_NAME = 'nexio-shell-v3'
 const OFFLINE_URL = '/offline.html'
-const CORE_ASSETS = [OFFLINE_URL, '/brand/nexio-logo-light.webp', '/brand/nexio-logo-dark.webp']
+const CORE_ASSETS = [
+  OFFLINE_URL,
+  '/nl/v1/img/logo-mono.svg',
+  '/nl/v1/img/keys/enter_0.webp',
+  '/nl/v1/fonts/commissioner-cyrillic.woff2',
+  '/nl/v1/fonts/commissioner-latin.woff2',
+]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()))
@@ -12,6 +18,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return
+  // API answers must stay fresh: a cached CSRF token breaks every form after the session changes.
+  if (new URL(event.request.url).pathname.startsWith('/api/')) return
   if (event.request.mode === 'navigate') {
     event.respondWith(fetch(event.request).catch(() => caches.match(OFFLINE_URL)))
     return

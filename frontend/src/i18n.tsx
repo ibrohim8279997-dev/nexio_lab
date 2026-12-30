@@ -1,10 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { portalMessages } from './translations/portal'
 import { inquiryMessages } from './translations/inquiry'
-
 export type Language = 'en' | 'ru' | 'uz'
 type Messages = Record<string, string>
-
 const messages: Record<Language, Messages> = {
   ru: {
     ...portalMessages.ru,
@@ -14,12 +12,9 @@ const messages: Record<Language, Messages> = {
     'service.systems.name': 'Системы', 'service.systems.summary': 'CRM, складской учёт и системы управления бизнесом.', 'service.applications.name': 'Приложения', 'service.applications.summary': 'Android APK и Windows-приложения под ключ.',
     'services.more': 'Подробнее', 'services.tariff': 'Тариф', 'services.duration': 'Срок', 'services.revisions': 'Правки', 'services.revisionsCount': 'до {count} небольших правок', 'services.extraRevision': 'Дополнительная правка', 'services.included': 'Что входит', 'services.extras': 'Дополнительные возможности', 'services.preliminary': 'Предварительная сумма', 'services.from': 'от', 'services.ctaTitle': 'Есть проект? Обсудите его с нашей командой.', 'services.manager': 'Sales / Project Manager', 'services.telegram': 'Обсудить в Telegram', 'services.contact': 'Связаться с менеджером',
     'department.management': 'Руководство', 'department.it': 'IT', 'department.product': 'Продукт', 'department.design': 'Дизайн', 'department.marketing': 'Маркетинг', 'department.sales': 'Продажи', 'department.hr': 'HR', 'department.finance': 'Финансы', 'department.operations': 'Операции', 'department.support': 'Поддержка',
-    'nav.services': 'Услуги', 'nav.works': 'Работы', 'nav.team': 'Команда', 'nav.contacts': 'Контакты', 'nav.start': 'Начать проект', 'nav.menu': 'Открыть меню',
-    'footer.navigation': 'Навигация', 'footer.contact': 'Связаться', 'footer.director': 'Директор', 'footer.empty': 'Контакты появятся после публикации администратором.', 'footer.team': 'Для команды', 'footer.online': 'Работаем онлайн',
+    'nav.services': 'Услуги', 'nav.works': 'Работы', 'nav.team': 'Команда', 'nav.contacts': 'Контакты',
+    'footer.navigation': 'Навигация', 'footer.team': 'Для команды', 'footer.online': 'Работаем онлайн',
     'common.loading': 'Загружаем данные', 'common.loadError': 'Не удалось загрузить', 'common.retry': 'Повторить', 'common.project': 'Проект', 'common.backWorks': '← Вернуться к работам', 'common.backTeam': '← Вернуться к команде',
-    'home.eyebrow': 'Технологии для реальных идей', 'home.titleBefore': 'Создаём цифровое', 'home.titleAccent': 'будущее', 'home.lead': 'Проектируем и разрабатываем веб-сервисы, Android и Windows приложения — ясно, аккуратно и с фокусом на задаче.', 'home.discuss': 'Обсудить проект', 'home.viewWorks': 'Смотреть работы', 'home.directions': 'Наши направления',
-    'home.what': 'Что мы делаем', 'home.servicesTitle': 'От идеи до работающего продукта', 'home.allServices': 'Все услуги', 'home.featured': 'Избранные работы', 'home.worksTitle': 'Результат лучше обещаний', 'home.worksEmpty': 'Портфолио готовится к публикации. Здесь появятся только реальные проекты.',
-    'home.people': 'Люди Nexio Lab', 'home.teamTitle': 'Команда, которая отвечает за результат', 'home.allTeam': 'Вся команда', 'home.teamEmpty': 'Состав команды появится после публикации подтверждённых профилей.', 'home.teamSection': 'О разделе команды', 'home.ctaEyebrow': 'Есть задача?', 'home.ctaTitle': 'Давайте сделаем\nчто-то полезное.', 'home.ctaButton': 'Начать разговор',
     'service.web.name': 'Веб-сайты', 'service.web.summary': 'Лендинги, сайты брендов, маркетплейсы и системы для ресторанов.', 'service.android.name': 'Android', 'service.android.summary': 'Приложения для Android — от понятного сценария до готового APK.', 'service.windows.name': 'Windows', 'service.windows.summary': 'Рабочие приложения и инструменты для Windows.',
     'services.eyebrow': 'Направления', 'services.title': 'Разработка с ясной целью', 'services.lead': 'Выбираем технологию под задачу, а не наоборот. Три направления — один внимательный подход к продукту.', 'services.emptyTitle': 'Услуги пока не опубликованы', 'services.emptyText': 'После публикации в панели управления они появятся здесь автоматически.', 'services.discuss': 'Обсудить проект',
     'services.how': 'Как работаем', 'services.processTitle': 'От разговора к запуску', 'services.step1': 'Понимаем', 'services.step1Text': 'задачу и ограничения', 'services.step2': 'Проектируем', 'services.step2Text': 'структуру и интерфейс', 'services.step3': 'Разрабатываем', 'services.step3Text': 'и проверяем сценарии', 'services.step4': 'Запускаем', 'services.step4Text': 'и передаём результат',
@@ -39,12 +34,9 @@ const messages: Record<Language, Messages> = {
     'service.systems.name': 'Systems', 'service.systems.summary': 'CRM, inventory and business management systems.', 'service.applications.name': 'Applications', 'service.applications.summary': 'Turnkey Android APK and Windows applications.',
     'services.more': 'Learn more', 'services.tariff': 'Plan', 'services.duration': 'Timeline', 'services.revisions': 'Revisions', 'services.revisionsCount': 'up to {count} small revisions', 'services.extraRevision': 'Extra revision', 'services.included': 'What is included', 'services.extras': 'Additional options', 'services.preliminary': 'Estimated total', 'services.from': 'from', 'services.ctaTitle': 'Have a project? Discuss it with our team.', 'services.manager': 'Sales / Project Manager', 'services.telegram': 'Discuss on Telegram', 'services.contact': 'Contact a manager',
     'department.management': 'Management', 'department.it': 'IT', 'department.product': 'Product', 'department.design': 'Design', 'department.marketing': 'Marketing', 'department.sales': 'Sales', 'department.hr': 'HR', 'department.finance': 'Finance', 'department.operations': 'Operations', 'department.support': 'Support',
-    'nav.services': 'Services', 'nav.works': 'Work', 'nav.team': 'Team', 'nav.contacts': 'Contacts', 'nav.start': 'Start a project', 'nav.menu': 'Open menu',
-    'footer.navigation': 'Navigation', 'footer.contact': 'Contact', 'footer.director': 'Director', 'footer.empty': 'Contacts will appear after an administrator publishes them.', 'footer.team': 'Team access', 'footer.online': 'Working online',
+    'nav.services': 'Services', 'nav.works': 'Work', 'nav.team': 'Team', 'nav.contacts': 'Contacts',
+    'footer.navigation': 'Navigation', 'footer.team': 'Team access', 'footer.online': 'Working online',
     'common.loading': 'Loading data', 'common.loadError': 'Could not load', 'common.retry': 'Try again', 'common.project': 'Project', 'common.backWorks': '← Back to work', 'common.backTeam': '← Back to team',
-    'home.eyebrow': 'Technology for real ideas', 'home.titleBefore': 'We create the digital', 'home.titleAccent': 'future', 'home.lead': 'We design and build web services, Android and Windows applications with clarity, care and focus on the task.', 'home.discuss': 'Discuss a project', 'home.viewWorks': 'View our work', 'home.directions': 'Our directions',
-    'home.what': 'What we do', 'home.servicesTitle': 'From an idea to a working product', 'home.allServices': 'All services', 'home.featured': 'Featured work', 'home.worksTitle': 'Results speak louder than promises', 'home.worksEmpty': 'The portfolio is being prepared. Only real projects will appear here.',
-    'home.people': 'People of Nexio Lab', 'home.teamTitle': 'A team accountable for the result', 'home.allTeam': 'Meet the team', 'home.teamEmpty': 'The team will appear after verified profiles are published.', 'home.teamSection': 'About the team', 'home.ctaEyebrow': 'Have a task?', 'home.ctaTitle': 'Let’s make\nsomething useful.', 'home.ctaButton': 'Start a conversation',
     'service.web.name': 'Websites', 'service.web.summary': 'Landing pages, brand sites, marketplaces and restaurant systems.', 'service.android.name': 'Android', 'service.android.summary': 'Android applications from a clear flow to a production-ready APK.', 'service.windows.name': 'Windows', 'service.windows.summary': 'Practical applications and tools for Windows.',
     'services.eyebrow': 'Directions', 'services.title': 'Development with a clear purpose', 'services.lead': 'We choose technology for the task, not the other way around. Three directions, one thoughtful product approach.', 'services.emptyTitle': 'No services published yet', 'services.emptyText': 'They will appear here automatically after publication in the admin panel.', 'services.discuss': 'Discuss a project',
     'services.how': 'How we work', 'services.processTitle': 'From conversation to launch', 'services.step1': 'Understand', 'services.step1Text': 'the task and constraints', 'services.step2': 'Design', 'services.step2Text': 'the structure and interface', 'services.step3': 'Build', 'services.step3Text': 'and validate scenarios', 'services.step4': 'Launch', 'services.step4Text': 'and hand over the result',
@@ -64,12 +56,9 @@ const messages: Record<Language, Messages> = {
     'service.systems.name': 'Tizimlar', 'service.systems.summary': 'CRM, ombor hisobi va biznes boshqaruv tizimlari.', 'service.applications.name': 'Ilovalar', 'service.applications.summary': 'Android APK va Windows ilovalari tayyor holatda.',
     'services.more': 'Batafsil', 'services.tariff': 'Tarif', 'services.duration': 'Muddat', 'services.revisions': 'Tuzatishlar', 'services.revisionsCount': '{count} tagacha kichik tuzatish', 'services.extraRevision': 'Qo‘shimcha tuzatish', 'services.included': 'Nimalar kiradi', 'services.extras': 'Qo‘shimcha imkoniyatlar', 'services.preliminary': 'Taxminiy summa', 'services.from': 'dan boshlab', 'services.ctaTitle': 'Loyihangiz bormi? Jamoamiz bilan muhokama qiling.', 'services.manager': 'Sales / Project Manager', 'services.telegram': 'Telegram’da muhokama qilish', 'services.contact': 'Menejer bilan bog‘lanish',
     'department.management': 'Rahbariyat', 'department.it': 'IT', 'department.product': 'Mahsulot', 'department.design': 'Dizayn', 'department.marketing': 'Marketing', 'department.sales': 'Savdo', 'department.hr': 'HR', 'department.finance': 'Moliya', 'department.operations': 'Operatsiyalar', 'department.support': 'Qo‘llab-quvvatlash',
-    'nav.services': 'Xizmatlar', 'nav.works': 'Ishlar', 'nav.team': 'Jamoa', 'nav.contacts': 'Kontaktlar', 'nav.start': 'Loyihani boshlash', 'nav.menu': 'Menyuni ochish',
-    'footer.navigation': 'Navigatsiya', 'footer.contact': 'Bog‘lanish', 'footer.director': 'Direktor', 'footer.empty': 'Kontaktlar administrator e’lon qilgandan keyin chiqadi.', 'footer.team': 'Jamoa uchun', 'footer.online': 'Onlayn ishlaymiz',
+    'nav.services': 'Xizmatlar', 'nav.works': 'Ishlar', 'nav.team': 'Jamoa', 'nav.contacts': 'Kontaktlar',
+    'footer.navigation': 'Navigatsiya', 'footer.team': 'Jamoa uchun', 'footer.online': 'Onlayn ishlaymiz',
     'common.loading': 'Ma’lumotlar yuklanmoqda', 'common.loadError': 'Yuklab bo‘lmadi', 'common.retry': 'Qayta urinish', 'common.project': 'Loyiha', 'common.backWorks': '← Ishlarga qaytish', 'common.backTeam': '← Jamoaga qaytish',
-    'home.eyebrow': 'Haqiqiy g‘oyalar uchun texnologiya', 'home.titleBefore': 'Raqamli', 'home.titleAccent': 'kelajakni yaratamiz', 'home.lead': 'Veb-servislar, Android va Windows ilovalarini aniq, puxta va vazifaga yo‘naltirilgan holda yaratamiz.', 'home.discuss': 'Loyihani muhokama qilish', 'home.viewWorks': 'Ishlarni ko‘rish', 'home.directions': 'Yo‘nalishlarimiz',
-    'home.what': 'Nima qilamiz', 'home.servicesTitle': 'G‘oyadan ishlaydigan mahsulotgacha', 'home.allServices': 'Barcha xizmatlar', 'home.featured': 'Tanlangan ishlar', 'home.worksTitle': 'Natija va’dadan kuchliroq', 'home.worksEmpty': 'Portfolio tayyorlanmoqda. Bu yerda faqat haqiqiy loyihalar bo‘ladi.',
-    'home.people': 'Nexio Lab jamoasi', 'home.teamTitle': 'Natija uchun javob beradigan jamoa', 'home.allTeam': 'Butun jamoa', 'home.teamEmpty': 'Tasdiqlangan profillar e’lon qilingach jamoa shu yerda chiqadi.', 'home.teamSection': 'Jamoa haqida', 'home.ctaEyebrow': 'Vazifangiz bormi?', 'home.ctaTitle': 'Keling, foydali\nnarsa yarataylik.', 'home.ctaButton': 'Suhbatni boshlash',
     'service.web.name': 'Veb-saytlar', 'service.web.summary': 'Landinglar, brend saytlari, marketpleyslar va restoran tizimlari.', 'service.android.name': 'Android', 'service.android.summary': 'Tushunarli ssenariydan tayyor APKgacha bo‘lgan Android ilovalari.', 'service.windows.name': 'Windows', 'service.windows.summary': 'Windows uchun amaliy ilovalar va vositalar.',
     'services.eyebrow': 'Yo‘nalishlar', 'services.title': 'Aniq maqsadli dasturlash', 'services.lead': 'Texnologiyani vazifaga qarab tanlaymiz. Uch yo‘nalish — mahsulotga yagona puxta yondashuv.', 'services.emptyTitle': 'Xizmatlar hali e’lon qilinmagan', 'services.emptyText': 'Admin panelda e’lon qilingach ular avtomatik shu yerda chiqadi.', 'services.discuss': 'Loyihani muhokama qilish',
     'services.how': 'Qanday ishlaymiz', 'services.processTitle': 'Suhbatdan ishga tushirishgacha', 'services.step1': 'Tushunamiz', 'services.step1Text': 'vazifa va cheklovlarni', 'services.step2': 'Loyihalaymiz', 'services.step2Text': 'tuzilma va interfeysni', 'services.step3': 'Ishlab chiqamiz', 'services.step3Text': 'va ssenariylarni tekshiramiz', 'services.step4': 'Ishga tushiramiz', 'services.step4Text': 'va natijani topshiramiz',
@@ -82,20 +71,16 @@ const messages: Record<Language, Messages> = {
     'notFound.title': 'Sahifa topilmadi', 'notFound.text': 'Manzil o‘zgargan yoki sahifa hali e’lon qilinmagan bo‘lishi mumkin.', 'notFound.home': 'Bosh sahifaga', 'avatar.photo': 'Rasm', 'avatar.empty': 'Rasm qo‘shilmagan',
   },
 }
-
 type I18nValue = { language: Language; setLanguage: (language: Language) => void; t: (key: string, fallback?: string) => string }
 const I18nContext = createContext<I18nValue | null>(null)
-
 function initialLanguage(): Language {
   const stored = window.localStorage.getItem('nexio-language')
   return stored === 'en' || stored === 'uz' || stored === 'ru' ? stored : 'ru'
 }
-
 export function translateStored(key: string, fallback?: string) {
   const language = initialLanguage()
   return messages[language][key] || messages.ru[key] || fallback || key
 }
-
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(initialLanguage)
   useEffect(() => {
@@ -108,7 +93,6 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const value = useMemo<I18nValue>(() => ({ language, setLanguage, t: (key, fallback) => messages[language][key] || messages.ru[key] || fallback || key }), [language])
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
-
 export function useI18n() {
   const context = useContext(I18nContext)
   if (!context) throw new Error('useI18n must be used inside I18nProvider')

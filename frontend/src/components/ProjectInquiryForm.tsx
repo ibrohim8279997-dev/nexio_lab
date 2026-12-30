@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { useI18n } from '../i18n'
 import { api, ApiError } from '../lib/api'
+import { uuid } from '../lib/uuid'
 
 const TYPES = ['website', 'crm_integration', 'custom_crm', 'android', 'windows', 'marketplace', 'other']
 const BUDGETS = ['under_300', '300_500', '500_1000', '1000_3000', '3000_plus', 'not_decided']
@@ -10,7 +11,7 @@ const empty = { client_name: '', phone: '', email: '', telegram: '', contact_met
 export function ProjectInquiryForm() {
   const { t } = useI18n()
   const [form, setForm] = useState(empty)
-  const [submissionId, setSubmissionId] = useState(() => crypto.randomUUID())
+  const [submissionId, setSubmissionId] = useState(uuid)
   const [busy, setBusy] = useState(false)
   const [errors, setErrors] = useState<Record<string, string[]>>({})
   const [message, setMessage] = useState('')
@@ -40,7 +41,7 @@ export function ProjectInquiryForm() {
 
   if (result) return <section className="section"><div className="container inquiry"><div className={'inquiry-result inquiry-result--' + result.status} role="status">
     <p>{t(result.status === 'delivered' ? 'inq.ok' : result.status === 'queued' ? 'inq.queued' : 'inq.failed')}{result.status !== 'failed' && <strong>{result.reference.slice(0, 8).toUpperCase()}</strong>}</p>
-    <button type="button" className="button button--ghost" onClick={() => { setResult(null); setForm(empty); setSubmissionId(crypto.randomUUID()) }}>{t('inq.again')}</button></div></div></section>
+    <button type="button" className="button button--ghost" onClick={() => { setResult(null); setForm(empty); setSubmissionId(uuid()) }}>{t('inq.again')}</button></div></div></section>
 
   const field = (key: keyof typeof empty, label: string, props: { type?: string; area?: boolean; required?: boolean; maxLength?: number } = {}) => <label className="inquiry-field">
     <span>{label}</span>

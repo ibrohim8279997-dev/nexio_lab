@@ -1,12 +1,10 @@
 type PortalLanguage = 'en' | 'ru' | 'uz'
-
 export const portalMessages: Record<PortalLanguage, Record<string, string>> = {
   ru: {
     'a11y.language': 'Выбор языка', 'a11y.navigation': 'Основная навигация', 'a11y.skip': 'К содержанию',
-    'meta.description': 'Nexio Lab — цифровые продукты для веба, Android и Windows.',
+    'meta.description': 'Nexio Lab пишет сайты, приложения, CRM и маркетплейсы.',
     'theme.toDark': 'Включить тёмную тему', 'theme.toLight': 'Включить светлую тему', 'theme.dark': 'Тёмная тема', 'theme.light': 'Светлая тема',
     'notFound.eyebrow': 'Страница не найдена', 'offline.eyebrow': 'Нет подключения', 'offline.title': 'Вы сейчас офлайн', 'offline.text': 'Проверьте интернет-соединение. Как только сеть появится, Nexio Lab снова будет доступен.', 'offline.retry': 'Повторить',
-    'telegram.home': 'Здравствуйте! Я хочу обсудить проект с Nexio Lab.\n\nХотел бы рассказать о задаче и получить консультацию.',
     'service.web.description': 'Создаём лендинги, сайты брендов, маркетплейсы и ресторанные системы — от структуры и дизайна до запуска.', 'service.systems.description': 'Разрабатываем CRM, складской учёт и системы управления, которые соответствуют реальным процессам бизнеса.', 'service.applications.description': 'Создаём Android APK и Windows-приложения с индивидуальным интерфейсом, интеграциями и серверной частью.',
     'api.network': 'Не удалось связаться с сервером. Проверьте подключение и повторите попытку.', 'api.request': 'Запрос не выполнен.', 'api.session': 'Не удалось подготовить защищённую сессию.', 'api.csrf': 'Сервер не вернул CSRF-токен.',
     'client.checkInvite': 'Проверяем приглашение', 'client.portal': 'Кабинет клиента', 'client.accessTitle': 'Доступ к проекту', 'client.accessText': 'Используйте персональное приглашение. После проверки браузер получит защищённую сессию — сам код нигде не сохраняется.', 'client.inviteCode': 'Код приглашения', 'client.continue': 'Продолжить', 'client.home': '← На главную', 'client.inviteRejected': 'Приглашение не принято.',
@@ -27,10 +25,9 @@ export const portalMessages: Record<PortalLanguage, Record<string, string>> = {
   },
   en: {
     'a11y.language': 'Language selection', 'a11y.navigation': 'Main navigation', 'a11y.skip': 'Skip to content',
-    'meta.description': 'Nexio Lab — digital products for the web, Android and Windows.',
+    'meta.description': 'Nexio Lab writes websites, apps, CRMs and marketplaces.',
     'theme.toDark': 'Enable dark theme', 'theme.toLight': 'Enable light theme', 'theme.dark': 'Dark theme', 'theme.light': 'Light theme',
     'notFound.eyebrow': 'Page not found', 'offline.eyebrow': 'No connection', 'offline.title': 'You are offline', 'offline.text': 'Check your internet connection. Nexio Lab will be available again as soon as the network returns.', 'offline.retry': 'Try again',
-    'telegram.home': 'Hello! I would like to discuss a project with Nexio Lab.\n\nI would like to describe the task and get a consultation.',
     'service.web.description': 'We build landing pages, brand websites, marketplaces and restaurant systems—from structure and design to launch.', 'service.systems.description': 'We develop CRM, inventory and management systems that match real business processes.', 'service.applications.description': 'We create Android APK and Windows applications with a custom interface, integrations and backend.',
     'api.network': 'Could not reach the server. Check your connection and try again.', 'api.request': 'The request could not be completed.', 'api.session': 'Could not prepare a secure session.', 'api.csrf': 'The server did not return a CSRF token.',
     'client.checkInvite': 'Checking invitation', 'client.portal': 'Client portal', 'client.accessTitle': 'Project access', 'client.accessText': 'Use your personal invitation. After verification, the browser receives a secure session and the code is not stored.', 'client.inviteCode': 'Invitation code', 'client.continue': 'Continue', 'client.home': '← Home', 'client.inviteRejected': 'The invitation was not accepted.',
@@ -51,10 +48,9 @@ export const portalMessages: Record<PortalLanguage, Record<string, string>> = {
   },
   uz: {
     'a11y.language': 'Tilni tanlash', 'a11y.navigation': 'Asosiy navigatsiya', 'a11y.skip': 'Asosiy qismga o‘tish',
-    'meta.description': 'Nexio Lab — web, Android va Windows uchun raqamli mahsulotlar.',
+    'meta.description': 'Nexio Lab sayt, ilova, CRM va marketpleyslar yozadi.',
     'theme.toDark': 'Qorong‘i temani yoqish', 'theme.toLight': 'Yorug‘ temani yoqish', 'theme.dark': 'Qorong‘i tema', 'theme.light': 'Yorug‘ tema',
     'notFound.eyebrow': 'Sahifa topilmadi', 'offline.eyebrow': 'Aloqa yo‘q', 'offline.title': 'Siz offlaynsiz', 'offline.text': 'Internet aloqasini tekshiring. Tarmoq qaytishi bilan Nexio Lab yana ochiladi.', 'offline.retry': 'Qayta urinish',
-    'telegram.home': 'Assalomu alaykum! Nexio Lab bilan loyihani muhokama qilmoqchiman.\n\nVazifani tushuntirib, maslahat olmoqchiman.',
     'service.web.description': 'Landing, brend sayti, marketpleys va restoran tizimlarini tuzilma va dizayndan ishga tushirishgacha yaratamiz.', 'service.systems.description': 'Haqiqiy biznes jarayonlariga mos CRM, ombor hisobi va boshqaruv tizimlarini ishlab chiqamiz.', 'service.applications.description': 'Individual interfeys, integratsiya va backendga ega Android APK hamda Windows ilovalarini yaratamiz.',
     'api.network': 'Server bilan bog‘lanib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.', 'api.request': 'So‘rov bajarilmadi.', 'api.session': 'Himoyalangan seansni tayyorlab bo‘lmadi.', 'api.csrf': 'Server CSRF tokenini qaytarmadi.',
     'client.checkInvite': 'Taklif tekshirilmoqda', 'client.portal': 'Mijoz kabineti', 'client.accessTitle': 'Loyihaga kirish', 'client.accessText': 'Shaxsiy taklifdan foydalaning. Tekshiruvdan keyin brauzer himoyalangan seans oladi, kod esa hech qayerda saqlanmaydi.', 'client.inviteCode': 'Taklif kodi', 'client.continue': 'Davom etish', 'client.home': '← Bosh sahifaga', 'client.inviteRejected': 'Taklif qabul qilinmadi.',

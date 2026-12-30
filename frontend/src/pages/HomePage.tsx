@@ -1,61 +1,75 @@
-import { Link } from 'react-router-dom'
-import { api } from '../lib/api'
-import { useResource } from '../hooks/useResource'
-import type { Employee, Project, Service, SiteContent } from '../types'
-import { Avatar, ErrorState, mediaUrl } from '../components/States'
+import { useEffect, useRef } from 'react'
+import { useOutletContext } from 'react-router-dom'
+import type { LayoutContext } from '../components/Layout'
+import { homeCopy, WORK_LINKS, type ComboKey } from '../home/content'
+import { ASSETS, isStill, isTouch } from '../home/env'
+import { Lids } from '../home/Lids'
+import { RequestForm, type RequestFormHandle } from '../home/RequestForm'
+import { mountStage } from '../home/stage'
 import { useI18n } from '../i18n'
-import { telegramContactUrl } from '../lib/telegram'
+import '../home/home.css'
 
-interface HomeData { site?: SiteContent; services?: Service[]; projects?: Project[]; employees?: Employee[] }
+const COMBO_NAMES: Record<ComboKey, string> = { n: 'Ctrl N', z: 'Ctrl Z', s: 'Ctrl S', f5: 'F5', f1: 'F1' }
 
-const serviceDirections = [
-  { slug: 'web', number: '01', name: 'Веб-сайты', text: 'Шаблонные и индивидуальные сайты для бизнеса.' },
-  { slug: 'systems', number: '02', name: 'Системы', text: 'CRM, складской учёт и системы управления бизнесом.' },
-  { slug: 'applications', number: '03', name: 'Приложения', text: 'Android APK и Windows-приложения под ключ.' },
-]
+function Stage({ onEnter }: { onEnter: (text: string) => void }) {
+  const { language } = useI18n()
+  const copy = homeCopy[language]
+  const section = useRef<HTMLElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const base = useRef<HTMLImageElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const say = useRef<HTMLDivElement>(null)
+  const headline = useRef<HTMLHeadingElement>(null)
+  const typed = useRef<HTMLParagraphElement>(null)
+  const foot = useRef<HTMLDivElement>(null)
+  const under = useRef<HTMLDivElement>(null)
+  const engine = useRef<ReturnType<typeof mountStage> | null>(null)
+  const enter = useRef(onEnter)
+  enter.current = onEnter
 
-const stats = [['▣', '50+', 'Проектов'], ['☆', '98%', 'Довольных клиентов'], ['▤', '5+', 'Лет опыта'], ['☏', '24/7', 'Поддержка']] as const
-const whyItems = [
-  ['⌬', 'Современные технологии', 'Актуальный стек, быстрые и масштабируемые решения'],
-  ['◎', 'Прозрачный процесс', 'Понятные этапы и регулярные отчёты по проекту'],
-  ['◷', 'Сдача в срок', 'Чёткие сроки, которые мы выполняем'],
-  ['✦', 'Постоянная поддержка', 'Остаёмся на связи после запуска 24/7'],
-] as const
-const sixServices = [
-  ['web', '◍', 'Веб-разработка', 'Современные сайты и интернет-магазины'],
-  ['systems', '↗', 'CRM-интеграция', 'Автоматизация ваших процессов'],
-  ['systems', '≋', 'Своя CRM', 'CRM-система под ваш бизнес'],
-  ['applications', '▯', 'Мобильные приложения', 'Android и iOS приложения'],
-  ['applications', '▭', 'Десктоп ПО', 'Приложения для Windows'],
-  ['web', '⛒', 'Маркетплейсы', 'Онлайн-платформы для торговли'],
-] as const
+  useEffect(() => {
+    engine.current = mountStage({
+      section: section.current!, stage: stage.current!, base: base.current!, canvas: canvas.current!, say: say.current!,
+      headline: headline.current!, typed: typed.current!, foot: foot.current!, under: under.current!,
+    }, (text) => enter.current(text))
+    return () => { engine.current?.destroy(); engine.current = null }
+  }, [])
+  useEffect(() => { engine.current?.setCopy(language, homeCopy[language]) }, [language])
+
+  return <section id="top" ref={section}>
+    <div className="stage" ref={stage}>
+      <picture><source media="(max-aspect-ratio: 18/25)" srcSet={`${ASSETS}/hero/p.webp`}/><img ref={base} className="base" src={`${ASSETS}/hero/l.webp`} alt="" fetchPriority="high"/></picture>
+      <canvas ref={canvas} aria-hidden="true"/>
+      <div className="say" ref={say}><h1 ref={headline}/><p className="typed" ref={typed} aria-hidden="true" hidden/></div>
+      <div className="foot" ref={foot}><p>{copy.sub}</p><p className="hint">{isTouch ? copy.hintTap : copy.hintKeys}</p></div>
+      <div className="under" ref={under}>{isStill && <img src={`${ASSETS}/film/l47.webp`} alt=""/>}<h2>{copy.film.h}</h2><p>{copy.film.p}</p></div>
+    </div>
+  </section>
+}
+
+function WorkItem({ className, image, alt, href, copy }: { className: string; image: string; alt: string; href: string; copy: string[] }) {
+  const [title, text, link, caption] = copy
+  return <article className={className}>
+    <figure><img src={image} width="1800" height="1260" loading="lazy" alt={alt}/><figcaption>{caption}</figcaption></figure>
+    <div><h3>{title}</h3><p>{text}</p><a href={href} target="_blank" rel="noopener noreferrer">{link}</a></div>
+  </article>
+}
 
 export function HomePage() {
-  const { t } = useI18n()
-  const { data, error, reload } = useResource(() => api<{ data: HomeData }>('/home').then((r) => r.data), [])
-  const services = data?.services?.length ? data.services : serviceDirections
-  const employees = data?.employees || []
-  const projects = data?.projects || []
-  const projectTelegram = telegramContactUrl(data?.site?.project_inquiry, t('telegram.home'))
+  const { language } = useI18n()
+  const { telegram } = useOutletContext<LayoutContext>()
+  const form = useRef<RequestFormHandle>(null)
+  const copy = homeCopy[language]
 
-  return <>
-    <section className="hero">
-      <div className="hero-orbit hero-orbit--one"/><div className="hero-orbit hero-orbit--two"/>
-      <div className="container hero-grid">
-        <div className="hero-copy"><span className="eyebrow"><i/> {t('home.eyebrow')}</span><h1>{data?.site?.hero_title || <>{t('home.titleBefore')} <em>{t('home.titleAccent')}</em></>}</h1><p>{data?.site?.hero_text || t('home.lead')}</p><div className="hero-actions">{projectTelegram ? <a className="button" href={projectTelegram} target="_blank" rel="noreferrer">{t('home.discuss')} <span>↗</span></a> : <Link className="button" to="/services">{t('home.discuss')} <span>↗</span></Link>}<Link className="text-link" to="/works">{t('home.viewWorks')} <span>→</span></Link></div></div>
-        <div className="hero-visual" aria-hidden="true"><img className="hero-ribbon" src="/brand/hero-ribbon.webp" alt="" fetchPriority="high"/></div>
-      </div>
-      <div className="container hero-foot"><span>Future Starts Here</span><a href="#directions">{t('home.directions')} ↓</a></div>
+  return <div className={isStill ? 'home still' : 'home'}>
+    <Stage onEnter={(text) => form.current?.start(text)}/>
+    <section id="do"><div className="top"><h2>{copy.do.h}</h2><p>{copy.do.p}</p></div><Lids items={copy.do.items}/></section>
+    <section id="work">
+      <h2>{copy.work.h}</h2>
+      <WorkItem className="w1" image={`${ASSETS}/work_crm.webp`} alt="Nexio CRM" href={WORK_LINKS.crm} copy={copy.work.crm}/>
+      <WorkItem className="w2" image={`${ASSETS}/work_bmg.webp`} alt="BMG" href={WORK_LINKS.bmg} copy={copy.work.bmg}/>
     </section>
-    <div className="container"><div className="stats-bar">{stats.map(([icon, value, label]) => <div key={label}><span aria-hidden="true">{icon}</span><div><strong>{value}</strong><small>{label}</small></div></div>)}</div></div>
-    <section id="directions" className="section section--light"><div className="container">
-      <div className="section-heading"><div><span className="eyebrow">{t('home.what')}</span><h2>{t('home.servicesTitle')}</h2></div><Link to="/services" className="text-link">{t('home.allServices')} →</Link></div>
-      {error && <ErrorState message={error} retry={reload}/>} 
-      <div className="service-grid service-grid--six">{sixServices.map(([slug, icon, name, text]) => <Link to={`/services/${slug}`} className="service-card" key={name}><span className="service-icon" aria-hidden="true">{icon}</span><div><h3>{name}</h3><p>{text}</p></div><span className="circle-arrow" aria-hidden="true">↗</span></Link>)}</div>
-      <div className="why-card"><div className="why-visual" aria-hidden="true"><img src="/brand/hero-ribbon.webp" alt="" loading="lazy"/></div><div className="why-body"><span className="eyebrow">Why Nexio Lab?</span><h2>Ваш надёжный <em>технологический</em> партнёр</h2><p className="why-lead">Берём на себя весь путь: от идеи и дизайна до запуска и поддержки.</p><ul>{whyItems.map(([icon, title, text]) => <li key={title}><span aria-hidden="true">{icon}</span><div><strong>{title}</strong><small>{text}</small></div></li>)}</ul><Link className="button" to="/contacts">Узнать больше <span>→</span></Link></div></div>
-      <div className="works-strip"><div><span className="eyebrow">{t('home.featured')}</span><h2>{t('home.worksTitle')}</h2></div>{projects.length ? <div className="project-mini-grid">{projects.slice(0, 2).map((project) => <Link to={`/works/${project.slug}`} key={project.slug}><span>{project.category || t('common.project')}</span><strong>{project.title}</strong></Link>)}</div> : <p className="honest-note">{t('home.worksEmpty')}</p>}</div>
-    </div></section>
-    <section className="section section--dark"><div className="container"><div className="section-heading section-heading--dark"><div><span className="eyebrow">{t('home.people')}</span><h2>{t('home.teamTitle')}</h2></div><Link to="/team" className="text-link text-link--light">{t('home.allTeam')} →</Link></div>{employees.length ? <div className="team-row">{employees.slice(0, 6).map((employee) => <Link className="person-card" to={`/team/${employee.slug}`} key={employee.slug}><Avatar name={employee.name} photo={mediaUrl(employee.photo || employee.photo_url)}/><div><h3>{employee.name}</h3><p>{employee.role || employee.position}</p></div><span>↗</span></Link>)}</div> : <div className="dark-empty"><p>{t('home.teamEmpty')}</p><Link to="/team">{t('home.teamSection')} →</Link></div>}</div></section>
-    <section className="cta-section"><div className="container cta-inner"><div><span className="eyebrow">{t('home.ctaEyebrow')}</span><h2>{t('home.ctaTitle').split('\n').map((line, index) => <span key={line}>{index > 0 && <br/>}{line}</span>)}</h2></div><Link className="button button--white" to="/services">{t('home.ctaButton')} <span>↗</span></Link></div></section>
-  </>
+    <section id="how"><h2>{copy.how.h}</h2><ol>{copy.how.items.map(([key, title, text]) => <li key={key}><img src={`${ASSETS}/keys/combo_${key}.webp`} width="720" height="446" loading="lazy" alt={COMBO_NAMES[key]}/><h3>{title}</h3><p>{text}</p></li>)}</ol></section>
+    <RequestForm ref={form} telegram={telegram}/>
+  </div>
 }

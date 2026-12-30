@@ -1,48 +1,60 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { api } from '../lib/api'
+import { homeCopy, TELEGRAM, WORK_LINKS } from '../home/content'
+import { isStill } from '../home/env'
 import type { PublicContacts, SiteContent } from '../types'
 import { Brand } from './Brand'
-import { ThemeToggle } from './ThemeToggle'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useI18n } from '../i18n'
-import { telegramContactUrl } from '../lib/telegram'
 
-const navItems = [['/services', 'nav.services'], ['/works', 'nav.works'], ['/team', 'nav.team'], ['/contacts', 'nav.contacts']] as const
+export interface LayoutContext { telegram: string }
 
-function safeHref(kind: string, value?: string) {
-  if (!value) return undefined
-  if (kind === 'phone') return `tel:${value.replace(/[^+\d]/g, '')}`
-  if (kind === 'email') return `mailto:${value}`
-  if (/^https?:\/\//.test(value)) return value
-  if (kind === 'telegram') return `https://t.me/${value.replace(/^@/, '')}`
-  return value
+const pages = [['/services', 'nav.services'], ['/works', 'nav.works'], ['/team', 'nav.team'], ['/contacts', 'nav.contacts']] as const
+const sections = ['do', 'work', 'how'] as const
+
+function telegramName(value?: string) {
+  return value?.trim().replace(/^https?:\/\/t\.me\//i, '').replace(/^@/, '').split(/[/?#]/)[0] || TELEGRAM
 }
 
 export function Layout() {
-  const { t } = useI18n()
-  const [menuOpen, setMenuOpen] = useState(false)
+  const { language, t } = useI18n()
+  const copy = homeCopy[language]
   const [contacts, setContacts] = useState<PublicContacts & SiteContent>({})
-  const location = useLocation()
+  const { pathname, hash, key } = useLocation()
+  const previousPath = useRef<string | null>(null)
+  const isHome = pathname === '/'
 
-  useEffect(() => { setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'instant' }) }, [location.pathname])
+  useEffect(() => {
+    const behavior: ScrollBehavior = previousPath.current === pathname && !isStill ? 'smooth' : 'instant'
+    previousPath.current = pathname
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView({ behavior })
+    else window.scrollTo({ top: 0, behavior })
+  }, [pathname, hash, key])
+
   useEffect(() => {
     api<{ data: PublicContacts | { contacts?: PublicContacts } | null }>('/site')
-      .then((response) => {
-        const payload = response.data
-        const nextContacts: PublicContacts & SiteContent = payload && 'contacts' in payload
-          ? payload.contacts || {}
-          : (payload as (PublicContacts & SiteContent) | null) || {}
-        setContacts(nextContacts)
-      })
+      .then(({ data }) => setContacts((data && 'contacts' in data ? data.contacts : data as PublicContacts | null) || {}))
       .catch(() => undefined)
   }, [])
-  const nav = navItems.map(([to, key]) => [to, t(key)] as const)
-  const projectTelegram = telegramContactUrl(contacts.project_inquiry, t('telegram.home'))
+
+  const telegram = telegramName(contacts.telegram)
+  const telegramUrl = 'https://t.me/' + telegram
 
   return <div className="app-shell">
-    <header className="site-header"><div className="container nav-wrap"><Brand compact/><nav id="site-navigation" className={menuOpen ? 'site-nav is-open' : 'site-nav'} aria-label={t('a11y.navigation')}>{nav.map(([to, label]) => <NavLink key={to} to={to} className={({ isActive }) => isActive ? 'active' : ''}>{label}</NavLink>)}{projectTelegram ? <a className="button button--small" href={projectTelegram} target="_blank" rel="noreferrer">{t('nav.start')}</a> : <Link className="button button--small" to="/services">{t('nav.start')}</Link>}</nav><div className="header-controls"><LanguageSwitcher/><ThemeToggle/><button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen((value) => !value)}><span className="sr-only">{t('nav.menu')}</span><i/><i/><i/></button></div></div></header>
-    <main id="main-content"><Outlet/></main>
-    <footer className="footer"><div className="container footer-grid"><div><Brand compact/><p className="footer-slogan">{contacts.slogan || 'Future Starts Here'}</p><span className="status-dot"><i/> {contacts.online_label || t('footer.online')}</span></div><div><h2>{t('footer.navigation')}</h2><div className="footer-links">{nav.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}</div></div><div><h2>{t('footer.contact')}</h2>{contacts.director_name && <p className="muted">{t('footer.director')}: {contacts.director_name}</p>}{contacts.phone && <a href={safeHref('phone', contacts.phone)}>{contacts.phone}</a>}{contacts.email && <a href={safeHref('email', contacts.email)}>{contacts.email}</a>}{!contacts.phone && !contacts.email && <p className="muted">{t('footer.empty')}</p>}</div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Nexio Lab</span><Link to="/admin">{t('footer.team')}</Link></div></footer>
+    <header className="site-header">
+      <Brand/>
+      <nav aria-label={t('a11y.navigation')}>{isHome
+        ? sections.map((id) => <Link key={id} to={'/#' + id}>{copy.nav[id]}</Link>)
+        : pages.map(([to, label]) => <NavLink key={to} to={to}>{t(label)}</NavLink>)}</nav>
+      <LanguageSwitcher/>
+      <Link className="button" to="/#go">{copy.write}</Link>
+    </header>
+    <main id="main-content"><Outlet context={{ telegram: telegramUrl } satisfies LayoutContext}/></main>
+    <footer className="site-footer">
+      <div><b>Nexio Lab</b><span>{contacts.slogan || 'Future Starts Here'}</span><span>{copy.foot.online}</span><a href={telegramUrl} target="_blank" rel="noopener noreferrer">Telegram @{telegram}</a><a href={WORK_LINKS.crm} target="_blank" rel="noopener noreferrer">{copy.foot.login}</a><span>© {new Date().getFullYear()}</span></div>
+      <nav aria-label={t('footer.navigation')}>{pages.map(([to, label]) => <Link key={to} to={to}>{t(label)}</Link>)}<Link to="/admin">{t('footer.team')}</Link>{contacts.phone && <a href={'tel:' + contacts.phone.replace(/[^+\d]/g, '')}>{contacts.phone}</a>}{contacts.email && <a href={'mailto:' + contacts.email}>{contacts.email}</a>}</nav>
+    </footer>
   </div>
 }

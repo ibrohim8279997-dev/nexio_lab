@@ -1,12 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n'
 
-export function Brand({ compact = false }: { compact?: boolean }) {
+export function Brand() {
   const { t } = useI18n()
-  return (
-    <Link to="/" className={`brand ${compact ? 'brand--compact' : ''}`} aria-label={`Nexio Lab — ${t('notFound.home')}`}>
-      <img className="brand-logo brand-logo--light" src="/brand/nexio-logo-light.webp" alt="Nexio Lab — Future Starts Here"/>
-      <img className="brand-logo brand-logo--dark" src="/brand/nexio-logo-dark.webp" alt="" aria-hidden="true"/>
-    </Link>
-  )
+  return <Link to="/" className="brand" aria-label={`Nexio Lab — ${t('notFound.home')}`}><img src="/nl/v1/img/logo-mono.svg" alt="" width="36" height="31"/><b>Nexio Lab</b></Link>
 }
